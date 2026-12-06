@@ -1,5 +1,6 @@
 import 'package:client/core/theme/app_pallete.dart';
 import 'package:client/core/widgets/custom_field.dart';
+import 'package:client/features/auth/repositories/auth_remote_repository.dart';
 import 'package:client/features/auth/view/pages/login_page.dart';
 import 'package:client/features/auth/view/widgets/auth_gradient_button.dart';
 
@@ -53,8 +54,16 @@ class _SignupPageState extends ConsumerState<SignupPage> {
                 isObscureText: true,
               ),
               const SizedBox(height: 20),
-              AuthGradientButton(buttonText: 'Sign up', onTap: () async {}),
-              const SizedBox(height: 20),
+ AuthGradientButton(
+                      buttonText: 'Sign up',
+                      onTap: () async {
+                       AuthRemoteRepository().
+                        signup(
+                          name: nameController.text,
+                          email: emailController.text,     
+                          password: passwordController.text,);
+                      },
+                    ),              const SizedBox(height: 20),
               GestureDetector(
                 onTap: () {
                    Navigator.push(
