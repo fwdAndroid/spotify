@@ -19,7 +19,7 @@ samples, guidance on mobile development, and a full API reference.
 
 python3 -m venv venv. 
 Command is used to Create Python virtual Enviroment
-source ./venv/bin/activate
+source .venv/bin/activate
 To Activate Virtual Enviorement
 fastapi dev main.py
 To run FastAppi Server
